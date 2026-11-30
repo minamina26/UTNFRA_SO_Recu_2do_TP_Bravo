@@ -1,0 +1,5 @@
+20261129 - Animal: Pato - Habitat: TO
+20261129 - Animal: Perro - Habitat: TM
+20261129 - Animal: Gallina - Habitat: TO
+20261129 - Animal: Ballena - Habitat: AG
+20261129 - Animal: Gato - Habitat: TM

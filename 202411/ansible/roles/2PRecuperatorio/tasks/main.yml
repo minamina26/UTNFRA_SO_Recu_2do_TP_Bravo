@@ -1,0 +1,29 @@
+---
+- name: "Rol: 2PRecuperatorio"
+  debug:
+    msg: "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+
+- name: "Crear grupos GProfesores y GAlumnos"
+  become: yes
+  ansible.builtin.group:
+    name: "{{ item }}"
+    state: present
+  with_items:
+    - GProfesores
+    - GAlumnos
+
+- name: "Crear usuario Profesor en grupo GProfesores"
+  become: yes
+  ansible.builtin.user:
+    name: Profesor
+    groups: GProfesores
+    append: yes
+    create_home: yes
+
+- name: "Crear usuario alumno en grupo GAlumnos"
+  become: yes
+  ansible.builtin.user:
+    name: alumno
+    groups: GAlumnos
+    append: yes
+    create_home: yes

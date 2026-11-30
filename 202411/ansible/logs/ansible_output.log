@@ -1,0 +1,125 @@
+2026-11-30 18:23:15,457 p=2386 u=rbravo n=ansible | [WARNING]: A duplicate localhost-like entry was found (localhost). First found localhost was
+127.0.0.1
+
+2026-11-30 18:23:15,719 p=2386 u=rbravo n=ansible | PLAY [all] *****************************************************************************************
+2026-11-30 18:23:15,735 p=2386 u=rbravo n=ansible | TASK [Gathering Facts] *****************************************************************************
+2026-11-30 18:23:17,241 p=2386 u=rbravo n=ansible | [WARNING]: Platform linux on host localhost is using the discovered Python interpreter at
+/usr/bin/python3.10, but future installation of another Python interpreter could change the meaning
+of that path. See https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+
+2026-11-30 18:23:17,242 p=2386 u=rbravo n=ansible | ok: [localhost]
+2026-11-30 18:23:17,749 p=2386 u=rbravo n=ansible | [WARNING]: Platform linux on host 127.0.0.1 is using the discovered Python interpreter at
+/usr/bin/python3.10, but future installation of another Python interpreter could change the meaning
+of that path. See https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+
+2026-11-30 18:23:17,749 p=2386 u=rbravo n=ansible | ok: [127.0.0.1]
+2026-11-30 18:23:17,759 p=2386 u=rbravo n=ansible | TASK [include_role : 2PRecuperatorio] **************************************************************
+2026-11-30 18:23:17,824 p=2386 u=rbravo n=ansible | included: 2PRecuperatorio for 127.0.0.1, localhost
+2026-11-30 18:23:17,836 p=2386 u=rbravo n=ansible | TASK [2PRecuperatorio : Rol: 2PRecuperatorio] ******************************************************
+2026-11-30 18:23:17,858 p=2386 u=rbravo n=ansible | ok: [127.0.0.1] => {
+    "msg": "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+}
+2026-11-30 18:23:17,870 p=2386 u=rbravo n=ansible | ok: [localhost] => {
+    "msg": "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+}
+2026-11-30 18:23:17,879 p=2386 u=rbravo n=ansible | TASK [2PRecuperatorio : Crear grupos GProfesores y GAlumnos] ***************************************
+2026-11-30 18:23:18,283 p=2386 u=rbravo n=ansible | changed: [localhost] => (item=GProfesores)
+2026-11-30 18:23:18,310 p=2386 u=rbravo n=ansible | ok: [127.0.0.1] => (item=GProfesores)
+2026-11-30 18:23:18,509 p=2386 u=rbravo n=ansible | changed: [localhost] => (item=GAlumnos)
+2026-11-30 18:23:18,598 p=2386 u=rbravo n=ansible | ok: [127.0.0.1] => (item=GAlumnos)
+2026-11-30 18:23:18,609 p=2386 u=rbravo n=ansible | TASK [2PRecuperatorio : Crear usuario Profesor en grupo GProfesores] *******************************
+2026-11-30 18:23:19,073 p=2386 u=rbravo n=ansible | changed: [localhost]
+2026-11-30 18:23:19,080 p=2386 u=rbravo n=ansible | fatal: [127.0.0.1]: FAILED! => {"changed": false, "msg": "useradd: user 'Profesor' already exists\n", "name": "Profesor", "rc": 9}
+2026-11-30 18:23:19,087 p=2386 u=rbravo n=ansible | TASK [2PRecuperatorio : Crear usuario alumno en grupo GAlumnos] ************************************
+2026-11-30 18:23:19,360 p=2386 u=rbravo n=ansible | changed: [localhost]
+2026-11-30 18:23:19,373 p=2386 u=rbravo n=ansible | TASK [include_role : Crea_Carpetas_Bravo] **********************************************************
+2026-11-30 18:23:19,396 p=2386 u=rbravo n=ansible | included: Crea_Carpetas_Bravo for localhost
+2026-11-30 18:23:19,405 p=2386 u=rbravo n=ansible | TASK [Crea_Carpetas_Bravo : Crear carpetas /UTN/Alumno y /UTN/Profesor] ****************************
+2026-11-30 18:23:19,734 p=2386 u=rbravo n=ansible | changed: [localhost] => (item=/UTN/Alumno)
+2026-11-30 18:23:19,923 p=2386 u=rbravo n=ansible | changed: [localhost] => (item=/UTN/Profesor)
+2026-11-30 18:23:19,936 p=2386 u=rbravo n=ansible | TASK [include_role : Cambia_Propiedad_Bravo] *******************************************************
+2026-11-30 18:23:19,964 p=2386 u=rbravo n=ansible | included: Cambia_Propiedad_Bravo for localhost
+2026-11-30 18:23:19,977 p=2386 u=rbravo n=ansible | TASK [Cambia_Propiedad_Bravo : Cambiar propietario de /UTN/Alumno a alumno] ************************
+2026-11-30 18:23:20,178 p=2386 u=rbravo n=ansible | changed: [localhost]
+2026-11-30 18:23:20,185 p=2386 u=rbravo n=ansible | TASK [Cambia_Propiedad_Bravo : Cambiar propietario de /UTN/Profesor a Profesor] ********************
+2026-11-30 18:23:20,394 p=2386 u=rbravo n=ansible | changed: [localhost]
+2026-11-30 18:23:20,406 p=2386 u=rbravo n=ansible | TASK [include_role : Sudoers_Bravo] ****************************************************************
+2026-11-30 18:23:20,433 p=2386 u=rbravo n=ansible | included: Sudoers_Bravo for localhost
+2026-11-30 18:23:20,443 p=2386 u=rbravo n=ansible | TASK [Sudoers_Bravo : Permitir al grupo GProfesores ejecutar sudo sin clave] ***********************
+2026-11-30 18:23:20,765 p=2386 u=rbravo n=ansible | changed: [localhost]
+2026-11-30 18:23:20,777 p=2386 u=rbravo n=ansible | TASK [Otra tarea] **********************************************************************************
+2026-11-30 18:23:20,792 p=2386 u=rbravo n=ansible | ok: [localhost] => {
+    "msg": "Despues de la ejecucion de los roles"
+}
+2026-11-30 18:23:20,794 p=2386 u=rbravo n=ansible | PLAY RECAP *****************************************************************************************
+2026-11-30 18:23:20,794 p=2386 u=rbravo n=ansible | 127.0.0.1                  : ok=4    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+2026-11-30 18:23:20,795 p=2386 u=rbravo n=ansible | localhost                  : ok=14   changed=7    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-11-30 18:25:33,173 p=3047 u=rbravo n=ansible | [WARNING]: A duplicate localhost-like entry was found (localhost). First found localhost was
+127.0.0.1
+
+2026-11-30 18:25:33,310 p=3047 u=rbravo n=ansible | PLAY [all] *****************************************************************************************
+2026-11-30 18:25:33,318 p=3047 u=rbravo n=ansible | TASK [Gathering Facts] *****************************************************************************
+2026-11-30 18:25:34,598 p=3047 u=rbravo n=ansible | [WARNING]: Platform linux on host localhost is using the discovered Python interpreter at
+/usr/bin/python3.10, but future installation of another Python interpreter could change the meaning
+of that path. See https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+
+2026-11-30 18:25:34,599 p=3047 u=rbravo n=ansible | ok: [localhost]
+2026-11-30 18:25:35,129 p=3047 u=rbravo n=ansible | [WARNING]: Platform linux on host 127.0.0.1 is using the discovered Python interpreter at
+/usr/bin/python3.10, but future installation of another Python interpreter could change the meaning
+of that path. See https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+
+2026-11-30 18:25:35,130 p=3047 u=rbravo n=ansible | ok: [127.0.0.1]
+2026-11-30 18:25:35,138 p=3047 u=rbravo n=ansible | TASK [include_role : 2PRecuperatorio] **************************************************************
+2026-11-30 18:25:35,199 p=3047 u=rbravo n=ansible | included: 2PRecuperatorio for 127.0.0.1, localhost
+2026-11-30 18:25:35,209 p=3047 u=rbravo n=ansible | TASK [2PRecuperatorio : Rol: 2PRecuperatorio] ******************************************************
+2026-11-30 18:25:35,230 p=3047 u=rbravo n=ansible | ok: [127.0.0.1] => {
+    "msg": "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+}
+2026-11-30 18:25:35,240 p=3047 u=rbravo n=ansible | ok: [localhost] => {
+    "msg": "Inicio de tareas dentro del Rol: 2PRecuperatorio"
+}
+2026-11-30 18:25:35,248 p=3047 u=rbravo n=ansible | TASK [2PRecuperatorio : Crear grupos GProfesores y GAlumnos] ***************************************
+2026-11-30 18:25:35,648 p=3047 u=rbravo n=ansible | ok: [localhost] => (item=GProfesores)
+2026-11-30 18:25:35,700 p=3047 u=rbravo n=ansible | ok: [127.0.0.1] => (item=GProfesores)
+2026-11-30 18:25:35,872 p=3047 u=rbravo n=ansible | ok: [localhost] => (item=GAlumnos)
+2026-11-30 18:25:36,016 p=3047 u=rbravo n=ansible | ok: [127.0.0.1] => (item=GAlumnos)
+2026-11-30 18:25:36,026 p=3047 u=rbravo n=ansible | TASK [2PRecuperatorio : Crear usuario Profesor en grupo GProfesores] *******************************
+2026-11-30 18:25:36,522 p=3047 u=rbravo n=ansible | ok: [localhost]
+2026-11-30 18:25:36,545 p=3047 u=rbravo n=ansible | ok: [127.0.0.1]
+2026-11-30 18:25:36,553 p=3047 u=rbravo n=ansible | TASK [2PRecuperatorio : Crear usuario alumno en grupo GAlumnos] ************************************
+2026-11-30 18:25:36,857 p=3047 u=rbravo n=ansible | ok: [localhost]
+2026-11-30 18:25:36,900 p=3047 u=rbravo n=ansible | ok: [127.0.0.1]
+2026-11-30 18:25:36,918 p=3047 u=rbravo n=ansible | TASK [include_role : Crea_Carpetas_Bravo] **********************************************************
+2026-11-30 18:25:36,964 p=3047 u=rbravo n=ansible | included: Crea_Carpetas_Bravo for 127.0.0.1, localhost
+2026-11-30 18:25:36,979 p=3047 u=rbravo n=ansible | TASK [Crea_Carpetas_Bravo : Crear carpetas /UTN/Alumno y /UTN/Profesor] ****************************
+2026-11-30 18:25:37,360 p=3047 u=rbravo n=ansible | ok: [localhost] => (item=/UTN/Alumno)
+2026-11-30 18:25:37,450 p=3047 u=rbravo n=ansible | ok: [127.0.0.1] => (item=/UTN/Alumno)
+2026-11-30 18:25:37,605 p=3047 u=rbravo n=ansible | ok: [localhost] => (item=/UTN/Profesor)
+2026-11-30 18:25:37,770 p=3047 u=rbravo n=ansible | ok: [127.0.0.1] => (item=/UTN/Profesor)
+2026-11-30 18:25:37,789 p=3047 u=rbravo n=ansible | TASK [include_role : Cambia_Propiedad_Bravo] *******************************************************
+2026-11-30 18:25:37,836 p=3047 u=rbravo n=ansible | included: Cambia_Propiedad_Bravo for 127.0.0.1, localhost
+2026-11-30 18:25:37,848 p=3047 u=rbravo n=ansible | TASK [Cambia_Propiedad_Bravo : Cambiar propietario de /UTN/Alumno a alumno] ************************
+2026-11-30 18:25:38,104 p=3047 u=rbravo n=ansible | ok: [localhost]
+2026-11-30 18:25:38,154 p=3047 u=rbravo n=ansible | ok: [127.0.0.1]
+2026-11-30 18:25:38,163 p=3047 u=rbravo n=ansible | TASK [Cambia_Propiedad_Bravo : Cambiar propietario de /UTN/Profesor a Profesor] ********************
+2026-11-30 18:25:38,484 p=3047 u=rbravo n=ansible | ok: [127.0.0.1]
+2026-11-30 18:25:38,491 p=3047 u=rbravo n=ansible | ok: [localhost]
+2026-11-30 18:25:38,519 p=3047 u=rbravo n=ansible | TASK [include_role : Sudoers_Bravo] ****************************************************************
+2026-11-30 18:25:38,578 p=3047 u=rbravo n=ansible | included: Sudoers_Bravo for 127.0.0.1, localhost
+2026-11-30 18:25:38,592 p=3047 u=rbravo n=ansible | TASK [Sudoers_Bravo : Permitir al grupo GProfesores ejecutar sudo sin clave] ***********************
+2026-11-30 18:25:38,928 p=3047 u=rbravo n=ansible | ok: [localhost]
+2026-11-30 18:25:38,960 p=3047 u=rbravo n=ansible | ok: [127.0.0.1]
+2026-11-30 18:25:38,980 p=3047 u=rbravo n=ansible | TASK [Otra tarea] **********************************************************************************
+2026-11-30 18:25:38,999 p=3047 u=rbravo n=ansible | ok: [127.0.0.1] => {
+    "msg": "Despues de la ejecucion de los roles"
+}
+2026-11-30 18:25:39,008 p=3047 u=rbravo n=ansible | ok: [localhost] => {
+    "msg": "Despues de la ejecucion de los roles"
+}
+2026-11-30 18:25:39,010 p=3047 u=rbravo n=ansible | PLAY RECAP *****************************************************************************************
+2026-11-30 18:25:39,010 p=3047 u=rbravo n=ansible | 127.0.0.1                  : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+2026-11-30 18:25:39,010 p=3047 u=rbravo n=ansible | localhost                  : ok=14   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

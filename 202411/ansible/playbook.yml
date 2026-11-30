@@ -1,0 +1,19 @@
+---
+- hosts: all
+
+  tasks:
+    - include_role:
+        name: 2PRecuperatorio
+
+    - include_role:
+        name: Crea_Carpetas_Bravo
+
+    - include_role:
+        name: Cambia_Propiedad_Bravo
+
+    - include_role:
+        name: Sudoers_Bravo
+
+    - name: "Otra tarea"
+      debug:
+        msg: "Despues de la ejecucion de los roles"

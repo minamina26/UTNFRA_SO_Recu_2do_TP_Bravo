@@ -1,0 +1,10 @@
+---
+- name: "Crear carpetas /UTN/Alumno y /UTN/Profesor"
+  become: yes
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  with_items:
+    - /UTN/Alumno
+    - /UTN/Profesor

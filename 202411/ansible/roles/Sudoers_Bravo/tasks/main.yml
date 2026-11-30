@@ -1,0 +1,9 @@
+---
+- name: "Permitir al grupo GProfesores ejecutar sudo sin clave"
+  become: yes
+  ansible.builtin.lineinfile:
+    path: /etc/sudoers.d/GProfesores
+    line: '%GProfesores ALL=(ALL) NOPASSWD: ALL'
+    create: yes
+    mode: '0440'
+    validate: 'visudo -cf %s'
