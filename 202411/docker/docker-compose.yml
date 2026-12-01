@@ -3,6 +3,7 @@ version: '3'
 services:
     web:
       image: rominab/web2-bravo:latest
+      restart: always
       ports:
         - "81:80"
       volumes:

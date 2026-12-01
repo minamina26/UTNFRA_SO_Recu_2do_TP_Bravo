@@ -5,7 +5,7 @@ cd ~/UTN-FRA_SO_Examenes/202411/docker
 cat << EOT > web/file/info.txt
 Nombre de tu usuario: rbravo
 ID de tu usuario: $(id -u rbravo)
-Hash pass de tu usuario: $(sudo grep rbravo /etc/shadow | awk -F ':' '{print $2}')
+Hash pass de tu usuario: $(sudo grep '^rbravo:' /etc/shadow | awk -F ':' '{print $2}')
 EOT
 
 cat << EOT > dockerfile
@@ -22,10 +22,11 @@ version: '3'
 services:
     web:
       image: rominab/web2-bravo:latest
+      restart: always
       ports:
         - "81:80"
       volumes:
         - ./web/file:/usr/share/nginx/html/file
 EOT
 
-docker-compose up -d
+docker compose up -d
